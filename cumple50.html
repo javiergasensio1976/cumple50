@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="50 Años">
+<meta name="theme-color" content="#1a0a2e">
+<title>¡50 Años! 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #f5c842;
+    --gold-light: #fde27a;
+    --rose: #e8547a;
+    --rose-light: #f4a0b5;
+    --purple: #7c3aed;
+    --purple-dark: #1a0a2e;
+    --cream: #fff8ee;
+    --white: #ffffff;
+  }
+
+  html, body {
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: radial-gradient(ellipse at top, #2d1b69 0%, #1a0a2e 40%, #0d0518 100%);
+    min-height: 100vh;
+    position: relative;
+    color: var(--white);
+  }
+
+  /* === CANVAS DE CONFETI Y GLOBOS === */
+  #canvas-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* === CONTENIDO PRINCIPAL === */
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  /* === CORONA === */
+  .crown {
+    font-size: 3rem;
+    animation: float 3s ease-in-out infinite;
+    display: block;
+    line-height: 1;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-12px) rotate(5deg); }
+  }
+
+  /* === NÚMERO 50 === */
+  .big-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(5rem, 22vw, 8rem);
+    font-weight: 900;
+    line-height: 0.9;
+    background: linear-gradient(135deg, #fde27a 0%, #f5c842 40%, #e8a020 70%, #fde27a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 0 30px rgba(245, 200, 66, 0.5));
+    animation: shimmer 4s ease-in-out infinite;
+    position: relative;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { filter: drop-shadow(0 0 20px rgba(245, 200, 66, 0.4)); }
+    50% { filter: drop-shadow(0 0 50px rgba(245, 200, 66, 0.8)); }
+  }
+
+  /* === TÍTULOS === */
+  .anos-text {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: clamp(1.1rem, 5vw, 1.5rem);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--rose-light);
+    margin-top: -0.5rem;
+  }
+
+  .tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 5.5vw, 1.8rem);
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1.3;
+    max-width: 320px;
+  }
+
+  .tagline em {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  /* === SUBTÍTULO INVITACIÓN === */
+  .invite-text {
+    font-size: clamp(0.9rem, 3.5vw, 1rem);
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    max-width: 300px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(245,200,66,0.2);
+    border-radius: 1rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .invite-text strong {
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+
+  /* === DIVISOR === */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 280px;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(245,200,66,0.4), transparent);
+  }
+  .divider span {
+    font-size: 1.1rem;
+    opacity: 0.8;
+  }
+
+  /* === BOTONES === */
+  .btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 1rem 1.5rem;
+    border-radius: 3rem;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn:active {
+    transform: scale(0.96);
+  }
+
+  .btn-upload {
+    background: linear-gradient(135deg, #f5c842 0%, #e8a020 100%);
+    color: #1a0a2e;
+    box-shadow: 0 4px 30px rgba(245,200,66,0.4), 0 0 0 0 rgba(245,200,66,0.3);
+    animation: pulse-gold 2.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse-gold {
+    0%, 100% { box-shadow: 0 4px 30px rgba(245,200,66,0.4), 0 0 0 0 rgba(245,200,66,0.3); }
+    50% { box-shadow: 0 4px 40px rgba(245,200,66,0.6), 0 0 0 10px rgba(245,200,66,0); }
+  }
+
+  .btn-upload:hover {
+    filter: brightness(1.1);
+  }
+
+  .btn-view {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid rgba(232,84,122,0.6);
+    box-shadow: 0 4px 20px rgba(232,84,122,0.2), inset 0 0 20px rgba(232,84,122,0.05);
+  }
+
+  .btn-view:hover {
+    background: rgba(232,84,122,0.12);
+    border-color: rgba(232,84,122,0.9);
+    box-shadow: 0 4px 30px rgba(232,84,122,0.4);
+  }
+
+  .btn-icon {
+    font-size: 1.2rem;
+    display: inline-block;
+  }
+
+  /* === PROGRESO DE SUBIDA === */
+  #upload-status {
+    display: none;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(245,200,66,0.25);
+    border-radius: 1rem;
+    padding: 1rem 1.25rem;
+    width: 100%;
+    max-width: 320px;
+    text-align: left;
+  }
+
+  #upload-status .status-title {
+    font-size: 0.85rem;
+    color: var(--gold-light);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.1);
+    border-radius: 1rem;
+    height: 6px;
+    overflow: hidden;
+    margin: 0.4rem 0;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(to right, #f5c842, #e8547a);
+    border-radius: 1rem;
+    transition: width 0.3s ease;
+    width: 0%;
+  }
+
+  .status-msg {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+    margin-top: 0.3rem;
+  }
+
+  .status-success { color: #6ee7a0; }
+  .status-error { color: #f87171; }
+
+  /* === NOTA INFERIOR === */
+  .footer-note {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.3);
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+
+  /* === OCULTAR INPUT FILE === */
+  #file-input { display: none; }
+
+  /* === ESTRELLAS DECORATIVAS === */
+  .stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="canvas-bg"></canvas>
+<input type="file" id="file-input" accept="image/*,video/*" multiple>
+
+<div class="container">
+  <span class="crown">👑</span>
+
+  <div>
+    <div class="big-number">50</div>
+    <div class="anos-text">años</div>
+  </div>
+
+  <div class="tagline">
+    Una noche para<br><em>recordar siempre</em>
+  </div>
+
+  <div class="divider"><span>✦</span></div>
+
+  <div class="invite-text">
+    ¡Haz <strong>inmortal</strong> este momento!<br>
+    Sube tus fotos y vídeos para que todos podamos revivir esta noche mágica juntos. 📸
+  </div>
+
+  <div class="btn-group">
+    <button class="btn btn-upload" id="btn-upload" onclick="openFilePicker()">
+      <span class="btn-icon">📷</span>
+      Subir mis fotos
+    </button>
+    <a class="btn btn-view" href="https://drive.google.com/drive/u/0/folders/1KThmCADGcAa-z_kdUejWQgVygmgHNPak" target="_blank" rel="noopener">
+      <span class="btn-icon">🖼️</span>
+      Ver todas las fotos
+    </a>
+  </div>
+
+  <div id="upload-status">
+    <div class="status-title">Subiendo fotos…</div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+    </div>
+    <div class="status-msg" id="status-msg">Preparando…</div>
+  </div>
+
+  <div class="footer-note">Comparte el enlace con los demás invitados 🎉</div>
+</div>
+
+<script>
+// ===== GOOGLE DRIVE CONFIG =====
+const FOLDER_ID = '1KThmCADGcAa-z_kdUejWQgVygmgHNPak';
+const FOLDER_URL = 'https://drive.google.com/drive/u/0/folders/' + FOLDER_ID;
+
+// ===== CANVAS: CONFETI + GLOBOS =====
+const canvas = document.getElementById('canvas-bg');
+const ctx = canvas.getContext('2d');
+let W, H;
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+// Confeti
+const CONFETTI_COLORS = ['#f5c842','#e8547a','#7c3aed','#4fc3f7','#81e6d9','#fde27a','#fc8181','#b794f4','#fff'];
+const confettis = Array.from({length: 80}, () => createConfetti());
+
+function createConfetti(fromTop) {
+  const size = 5 + Math.random() * 8;
+  return {
+    x: Math.random() * window.innerWidth,
+    y: fromTop ? -20 : Math.random() * window.innerHeight,
+    w: size, h: size * (0.4 + Math.random() * 0.6),
+    color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+    rot: Math.random() * Math.PI * 2,
+    rotSpeed: (Math.random() - 0.5) * 0.12,
+    vx: (Math.random() - 0.5) * 1.5,
+    vy: 1.2 + Math.random() * 2,
+    shape: Math.random() > 0.5 ? 'rect' : 'circle'
+  };
+}
+
+// Globos
+const BALLOON_COLORS = [
+  ['#e8547a','#c93d61'],['#f5c842','#d4a017'],['#7c3aed','#5b2bb5'],
+  ['#4fc3f7','#1e9fd4'],['#81e6d9','#38b2ac'],['#fc8181','#e53e3e'],
+];
+const balloons = Array.from({length: 12}, () => createBalloon());
+
+function createBalloon(fromBottom) {
+  const pair = BALLOON_COLORS[Math.floor(Math.random() * BALLOON_COLORS.length)];
+  const r = 18 + Math.random() * 22;
+  return {
+    x: 40 + Math.random() * (window.innerWidth - 80),
+    y: fromBottom ? window.innerHeight + r * 2 : Math.random() * window.innerHeight,
+    r,
+    color: pair[0],
+    shade: pair[1],
+    vy: -(0.4 + Math.random() * 0.7),
+    vx: (Math.random() - 0.5) * 0.5,
+    wobble: Math.random() * Math.PI * 2,
+    wobbleSpeed: 0.025 + Math.random() * 0.02,
+    opacity: 0.7 + Math.random() * 0.3
+  };
+}
+
+function drawBalloon(b) {
+  const wx = b.x + Math.sin(b.wobble) * 6;
+  ctx.save();
+  ctx.globalAlpha = b.opacity;
+
+  // cuerda
+  ctx.beginPath();
+  ctx.moveTo(wx, b.y + b.r);
+  ctx.quadraticCurveTo(wx + 5, b.y + b.r + 20, wx - 2, b.y + b.r + 40);
+  ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  // globo
+  const grad = ctx.createRadialGradient(wx - b.r * 0.3, b.y - b.r * 0.3, b.r * 0.1, wx, b.y, b.r);
+  grad.addColorStop(0, 'rgba(255,255,255,0.5)');
+  grad.addColorStop(0.4, b.color);
+  grad.addColorStop(1, b.shade);
+  ctx.beginPath();
+  ctx.ellipse(wx, b.y, b.r * 0.85, b.r, 0, 0, Math.PI * 2);
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // brillo
+  ctx.beginPath();
+  ctx.ellipse(wx - b.r * 0.28, b.y - b.r * 0.3, b.r * 0.22, b.r * 0.13, -0.4, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255,255,255,0.45)';
+  ctx.fill();
+
+  // nudo
+  ctx.beginPath();
+  ctx.arc(wx, b.y + b.r, 3, 0, Math.PI * 2);
+  ctx.fillStyle = b.shade;
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function drawConfetti(c) {
+  ctx.save();
+  ctx.globalAlpha = 0.85;
+  ctx.translate(c.x, c.y);
+  ctx.rotate(c.rot);
+  ctx.fillStyle = c.color;
+  if (c.shape === 'rect') {
+    ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+  } else {
+    ctx.beginPath();
+    ctx.arc(0, 0, c.w / 2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function animate() {
+  ctx.clearRect(0, 0, W, H);
+
+  // confetti
+  for (let c of confettis) {
+    drawConfetti(c);
+    c.x += c.vx;
+    c.y += c.vy;
+    c.rot += c.rotSpeed;
+    c.vx += (Math.random() - 0.5) * 0.05;
+    if (c.y > H + 20) {
+      Object.assign(c, createConfetti(true));
+      c.y = -20;
+    }
+  }
+
+  // balloons
+  for (let b of balloons) {
+    drawBalloon(b);
+    b.y += b.vy;
+    b.x += b.vx;
+    b.wobble += b.wobbleSpeed;
+    if (b.y < -b.r * 3) {
+      Object.assign(b, createBalloon(true));
+    }
+    if (b.x < -b.r || b.x > W + b.r) b.vx *= -1;
+  }
+
+  requestAnimationFrame(animate);
+}
+animate();
+
+// ===== SUBIDA A GOOGLE DRIVE =====
+function openFilePicker() {
+  document.getElementById('file-input').click();
+}
+
+document.getElementById('file-input').addEventListener('change', async function(e) {
+  const files = Array.from(e.target.files);
+  if (!files.length) return;
+
+  const statusEl = document.getElementById('upload-status');
+  const progressFill = document.getElementById('progress-fill');
+  const statusMsg = document.getElementById('status-msg');
+  const statusTitle = statusEl.querySelector('.status-title');
+
+  statusEl.style.display = 'block';
+  statusTitle.textContent = `Subiendo ${files.length} archivo${files.length > 1 ? 's' : ''}…`;
+
+  // Obtener token de Google
+  let token;
+  try {
+    token = await getGoogleToken();
+  } catch(err) {
+    statusTitle.textContent = 'Inicio de sesión necesario';
+    statusMsg.innerHTML = '<span class="status-error">Necesitas iniciar sesión con Google para subir fotos.</span>';
+    progressFill.style.width = '0%';
+
+    // Botón para autenticar
+    const authBtn = document.createElement('button');
+    authBtn.textContent = '🔑 Iniciar sesión con Google';
+    authBtn.style.cssText = 'margin-top:0.6rem;padding:0.5rem 1rem;border-radius:2rem;border:none;background:#f5c842;color:#1a0a2e;font-weight:700;cursor:pointer;font-size:0.85rem;width:100%;';
+    authBtn.onclick = () => { initiateOAuth(); };
+    statusEl.appendChild(authBtn);
+    return;
+  }
+
+  let uploaded = 0;
+  let errors = 0;
+
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    const pct = Math.round(((i) / files.length) * 100);
+    progressFill.style.width = pct + '%';
+    statusMsg.textContent = `Subiendo ${i + 1} de ${files.length}: ${file.name}`;
+
+    try {
+      await uploadFileToDrive(file, token);
+      uploaded++;
+    } catch(err) {
+      console.error(err);
+      errors++;
+    }
+  }
+
+  progressFill.style.width = '100%';
+  if (errors === 0) {
+    statusTitle.textContent = '¡Fotos subidas! 🎉';
+    statusMsg.innerHTML = `<span class="status-success">Se subieron ${uploaded} archivo${uploaded > 1 ? 's' : ''} correctamente. ¡Gracias por compartir este momento!</span>`;
+  } else {
+    statusTitle.textContent = 'Subida completada con avisos';
+    statusMsg.innerHTML = `<span class="status-success">${uploaded} subidos</span> · <span class="status-error">${errors} fallaron</span>`;
+  }
+
+  // Resetear input
+  e.target.value = '';
+});
+
+// === OAuth 2.0 ===
+const CLIENT_ID = '771955052850-barm6mmj98vqsukgs94429175rrmce2o.apps.googleusercontent.com'; // Reemplazar con tu Client ID
+const REDIRECT_URI = window.location.origin + window.location.pathname;
+const SCOPE = 'https://www.googleapis.com/auth/drive.file';
+
+function initiateOAuth() {
+  const params = new URLSearchParams({
+    client_id: CLIENT_ID,
+    redirect_uri: REDIRECT_URI,
+    response_type: 'token',
+    scope: SCOPE,
+    prompt: 'consent',
+  });
+  window.location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + params.toString();
+}
+
+function getGoogleToken() {
+  return new Promise((resolve, reject) => {
+    // Revisar hash de la URL (tras redireccionamiento OAuth)
+    const hash = window.location.hash.substring(1);
+    const params = new URLSearchParams(hash);
+    const accessToken = params.get('access_token');
+    const expiresIn = params.get('expires_in');
+
+    if (accessToken) {
+      // Guardar token en sessionStorage con expiración
+      const expiresAt = Date.now() + parseInt(expiresIn || '3600') * 1000;
+      sessionStorage.setItem('gd_token', accessToken);
+      sessionStorage.setItem('gd_expires', expiresAt.toString());
+      // Limpiar hash sin recargar
+      history.replaceState(null, '', window.location.pathname);
+      resolve(accessToken);
+      return;
+    }
+
+    // Revisar token almacenado
+    const stored = sessionStorage.getItem('gd_token');
+    const expires = parseInt(sessionStorage.getItem('gd_expires') || '0');
+    if (stored && Date.now() < expires) {
+      resolve(stored);
+      return;
+    }
+
+    reject(new Error('No token'));
+  });
+}
+
+async function uploadFileToDrive(file, token) {
+  // Metadata
+  const metadata = {
+    name: file.name,
+    parents: [FOLDER_ID],
+    mimeType: file.type
+  };
+
+  const form = new FormData();
+  form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
+  form.append('file', file);
+
+  const response = await fetch(
+    'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',
+    {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + token },
+      body: form,
+    }
+  );
+
+  if (!response.ok) {
+    const err = await response.json();
+    throw new Error(err.error?.message || 'Upload failed');
+  }
+  return response.json();
+}
+
+// Comprobar si venimos de OAuth al cargar
+window.addEventListener('load', () => {
+  const hash = window.location.hash;
+  if (hash.includes('access_token')) {
+    getGoogleToken().then(() => {
+      // Reabrir selector de archivos automáticamente
+      document.getElementById('file-input').click();
+    });
+  }
+});
+</script>
+</body>
+</html>
